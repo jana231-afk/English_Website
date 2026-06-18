@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>English Climb · Plan · Words · Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2c2541; --ink-soft:#6a6280; --line:#efe6f2; --card:#fff;
+    --listening:#13b6a4; --reading:#f4a300; --vocab:#7a6cff; --writing:#ff5d73; --speaking:#ff85b3; --review:#23c28a;
+    --teal:#13b6a4; --amber:#f4a300; --vio:#7a6cff; --hot:#ff5d73; --pink:#ff85b3; --green:#23c28a; --sun:#ffb703;
+    --gold1:#ffcf5c; --gold2:#f59e0b;
+    --shadow:0 10px 30px rgba(76,40,90,.10); --shadow-sm:0 4px 14px rgba(76,40,90,.08);
+    --disp:"Fredoka",system-ui,sans-serif; --body:"Nunito",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--body); color:var(--ink); line-height:1.5;
+    background:
+      radial-gradient(1200px 600px at 100% -10%, #ffe7d6 0%, transparent 55%),
+      radial-gradient(1000px 500px at -10% 8%, #e7e2ff 0%, transparent 52%),
+      linear-gradient(165deg,#fff6ef 0%, #f5eefc 50%, #eaf7ff 100%);
+    background-attachment:fixed; min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:16px 16px 96px}
+  h1,h2,h3{font-family:var(--disp);font-weight:600;margin:0}
+  button{font-family:var(--body);cursor:pointer}
+  input,textarea{font-family:var(--body)}
+  a{color:inherit}
+
+  .top{display:flex;align-items:center;gap:12px;margin:6px 2px 14px}
+  .logo{width:46px;height:46px;border-radius:14px;flex:none;background:linear-gradient(135deg,var(--hot),var(--sun));display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow-sm)}
+  .top h1{font-size:23px;line-height:1}
+  .top p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);font-weight:700}
+
+  .section-label{font-family:var(--disp);font-size:18px;margin:18px 2px 11px;display:flex;align-items:center;gap:8px}
+  .stat{background:#fff7fb;border:1.5px solid var(--line);border-radius:13px;padding:9px 8px;text-align:center}
+  .stat b{font-family:var(--disp);font-size:19px;display:block;line-height:1}
+  .stat span{font-size:9.5px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.3px}
+
+  /* ===== PLAN: meter ===== */
+  .meter{background:var(--card);border-radius:22px;padding:18px 18px 14px;box-shadow:var(--shadow);margin-bottom:14px}
+  .meter-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;gap:10px}
+  .now-level{font-family:var(--disp);font-size:30px;font-weight:700;line-height:.95}
+  .now-level small{display:block;font-family:var(--body);font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.4px;text-transform:uppercase;margin-bottom:3px}
+  .stats{display:flex;gap:9px;text-align:center}
+  .stats .stat{min-width:60px}
+  .track{position:relative;height:14px;border-radius:99px;background:#f1e9f5;margin:26px 6px 30px}
+  .track-fill{position:absolute;inset:0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--vocab),var(--writing) 45%,var(--sun));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .marker{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:24px;transition:left .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18));z-index:2}
+  .flag{position:absolute;top:-22px;transform:translateX(-50%);text-align:center}
+  .flag i{display:block;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #d9cce6;margin:0 auto 32px;position:relative;top:30px}
+  .flag.hit i{border-color:var(--writing);background:var(--writing)}
+  .flag span{font-family:var(--disp);font-size:13px;font-weight:600;color:var(--ink-soft)}
+  .flag.hit span{color:var(--ink)}
+  .cheer{display:flex;gap:9px;align-items:center;background:linear-gradient(100deg,#fff3f6,#fff8ec);border:1.5px solid #ffe1ea;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14px}
+  .cheer .e{font-size:19px}
+
+  .daybar{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 12px;gap:10px}
+  .daybar h2{font-size:19px}
+  .daybar .focus{font-size:12.5px;color:var(--ink-soft);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+  .nav{display:flex;gap:8px}
+  .nav button{height:38px;min-width:38px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:18px;color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+  .nav button:disabled{opacity:.35}
+  .nav button:active{transform:scale(.94)}
+
+  .day-card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .day-card-head{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--line)}
+  .daynum{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--hot),var(--sun))}
+  .day-card-head .t{font-family:var(--disp);font-size:17px;font-weight:600;line-height:1.1}
+  .day-card-head .s{font-size:12.5px;color:var(--ink-soft);font-weight:700}
+  .ring2{margin-left:auto;font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .task{display:flex;gap:13px;padding:15px 18px;border-bottom:1.5px solid var(--line);align-items:flex-start}
+  .task:last-child{border-bottom:0}
+  .check{flex:none;width:28px;height:28px;border-radius:9px;border:2.5px solid #dcd2e6;background:#fff;display:grid;place-items:center;margin-top:2px;transition:.15s;color:#fff;font-size:16px;font-weight:900}
+  .check.on{background:var(--review);border-color:var(--review)}
+  .check.pop{animation:pop .32s ease}
+  @keyframes pop{0%{transform:scale(.7)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .task-body{flex:1;min-width:0}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;padding:3px 9px;border-radius:99px;color:#fff;margin-bottom:6px}
+  .task h3{font-family:var(--body);font-weight:800;font-size:15px;margin:0 0 3px}
+  .task p{margin:0;font-size:13.5px;color:var(--ink-soft);font-weight:600}
+  .task.done h3{text-decoration:line-through;color:var(--ink-soft)}
+  .prompt{margin-top:9px;background:#fff4f6;border:1.5px solid #ffd9e2;border-left:4px solid var(--writing);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:700;color:#a23047}
+  .res{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:13px;font-weight:800;text-decoration:none;color:#fff;background:var(--ink);padding:7px 12px;border-radius:10px}
+  .res .lk{opacity:.7;font-size:12px}
+  .practice-link{display:inline-flex;align-items:center;gap:6px;margin-top:9px;margin-left:8px;font-size:13px;font-weight:800;color:var(--vio);background:#f3f0ff;border:1.5px solid #e4dcff;padding:7px 12px;border-radius:10px;text-decoration:none}
+
+  .month{margin-top:24px}
+  .month h2{font-size:18px;margin:0 2px 12px}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+  .cell{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:var(--disp);font-weight:600;font-size:16px;color:var(--ink);position:relative;display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+  .cell .pct{position:absolute;bottom:5px;left:0;right:0;font-family:var(--body);font-size:9px;font-weight:800;color:var(--ink-soft)}
+  .cell.full{background:linear-gradient(135deg,var(--review),#7fe3b8);color:#fff;border-color:transparent}
+  .cell.full .pct{color:rgba(255,255,255,.85)}
+  .cell.part{border-color:var(--sun);box-shadow:0 0 0 2px #ffe7b0 inset}
+  .cell.active{outline:3px solid var(--writing);outline-offset:1px}
+  .cell:active{transform:scale(.95)}
+
+  /* ===== WORDS ===== */
+  .stats-card{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px;display:flex;align-items:center;gap:16px}
+  .ringbox{width:84px;height:84px;flex:none;position:relative;display:grid;place-items:center}
+  .ringbox svg{position:absolute;inset:0;transform:rotate(-90deg)}
+  .ringbox b{font-family:var(--disp);font-size:20px;line-height:1}
+  .ringbox span{font-size:9px;font-weight:800;color:var(--ink-soft);text-transform:uppercase}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}
+  .practice{background:var(--card);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+  .practice-head{background:linear-gradient(120deg,var(--vio),var(--hot));color:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between}
+  .practice-head .q{font-family:var(--disp);font-size:15px;font-weight:600}
+  .dots{display:flex;gap:6px}
+  .dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.35)}
+  .dots i.on{background:#fff}
+  .practice-body{padding:20px 18px}
+  .hint-label{font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+  .meaning{font-family:var(--disp);font-size:24px;font-weight:600;line-height:1.15;margin-bottom:4px}
+  .example{font-size:14.5px;color:var(--ink-soft);font-weight:600;font-style:italic;margin-bottom:6px}
+  .hear{display:inline-flex;align-items:center;gap:7px;background:#f3f0ff;border:1.5px solid #e4dcff;color:var(--vio);font-weight:800;font-size:13px;padding:7px 13px;border-radius:11px;margin:4px 0 16px}
+  .hear:active{transform:scale(.96)}
+  .spell{width:100%;padding:14px 16px;font-size:19px;font-family:var(--disp);font-weight:500;border:2.5px solid var(--line);border-radius:14px;text-align:center;letter-spacing:.5px;color:var(--ink);background:#fff}
+  .spell:focus{outline:none;border-color:var(--vio)}
+  .spell.good{border-color:var(--green);background:#effbf4;color:#147a52}
+  .spell.bad{border-color:var(--hot);background:#fff2f4;color:#b8324a;animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .answer{margin-top:12px;text-align:center;font-weight:800;font-size:15px}
+  .answer .correct{font-family:var(--disp);font-size:24px;color:var(--green);letter-spacing:.5px}
+  .actions{display:flex;gap:10px;margin-top:16px}
+  .btn{flex:1;border:none;border-radius:14px;padding:14px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(120deg,var(--vio),var(--hot));box-shadow:var(--shadow-sm)}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#fff;color:var(--ink-soft);border:1.5px solid var(--line);box-shadow:none;flex:0 0 auto;padding:14px 16px}
+  .feed{text-align:center;font-weight:800;margin-top:12px;min-height:20px}
+  .feed.ok{color:var(--green)} .feed.almost{color:var(--amber)} .feed.no{color:var(--hot)}
+  .empty,.allclear{padding:28px 22px;text-align:center}
+  .empty .big,.allclear .big{font-size:42px;margin-bottom:8px}
+  .empty h3,.allclear h3{font-family:var(--disp);font-size:20px;margin-bottom:6px}
+  .empty p,.allclear p{color:var(--ink-soft);font-weight:700;font-size:14px;margin:0 auto;max-width:340px}
+  .allclear .btn{display:inline-block;flex:none;margin-top:16px;padding:12px 22px}
+  .add{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:12px;font-weight:900;letter-spacing:.3px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px}
+  .field input{width:100%;padding:12px 14px;font-size:15px;font-weight:700;border:1.5px solid var(--line);border-radius:12px;background:#faf9ff;color:var(--ink)}
+  .field input:focus{outline:none;border-color:var(--vio);background:#fff}
+  .field .opt{font-weight:700;color:#b3acc4;text-transform:none;letter-spacing:0;font-size:11px}
+  .addbtn{width:100%;border:none;border-radius:13px;padding:13px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(120deg,var(--teal),var(--green));box-shadow:var(--shadow-sm)}
+  .addbtn:active{transform:scale(.99)}
+  .filters{display:flex;gap:7px;margin-bottom:11px;flex-wrap:wrap}
+  .filters button{border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:99px}
+  .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .search{width:100%;padding:11px 14px;font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:12px;margin-bottom:11px;background:#fff;color:var(--ink)}
+  .search:focus{outline:none;border-color:var(--vio)}
+  .words{display:flex;flex-direction:column;gap:9px}
+  .wrow{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-sm)}
+  .wrow.master{background:linear-gradient(120deg,#fff8e6,#fffdf6);border-color:#ffe2a6}
+  .wword{font-family:var(--disp);font-size:17px;font-weight:600;line-height:1.1}
+  .wmean{font-size:12.5px;color:var(--ink-soft);font-weight:700}
+  .wrow .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .mdots{display:flex;gap:4px}
+  .mdots i{width:9px;height:9px;border-radius:50%;background:#e3dcef}
+  .mdots i.on{background:var(--green)}
+  .trophy{font-size:18px}
+  .due-pill{font-size:10px;font-weight:900;color:#fff;background:var(--hot);border-radius:99px;padding:3px 8px;text-transform:uppercase}
+  .del{border:none;background:none;color:#c9bfd6;font-size:18px;padding:2px 4px;line-height:1}
+  .del:active{color:var(--hot)}
+  .listempty{text-align:center;color:var(--ink-soft);font-weight:700;padding:18px;font-size:14px}
+
+  /* ===== TUTOR ===== */
+  .tutor-card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .tutor-head{background:linear-gradient(120deg,var(--writing),var(--vio));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+  .tutor-head .av{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:21px;flex:none}
+  .tutor-head h3{font-family:var(--disp);font-size:17px;line-height:1}
+  .tutor-head p{margin:2px 0 0;font-size:12px;font-weight:700;opacity:.92}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;-webkit-overflow-scrolling:touch}
+  .qchip{flex:none;white-space:nowrap;border:1.5px solid #e8dff5;background:#f7f3ff;color:var(--vio);font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:99px}
+  .qchip:active{transform:scale(.96)}
+  .chat{padding:12px 14px;display:flex;flex-direction:column;gap:11px;overflow-y:auto;height:54vh;min-height:300px}
+  .msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:14.5px;font-weight:600;line-height:1.5;word-wrap:break-word}
+  .msg.user{align-self:flex-end;background:linear-gradient(120deg,var(--vio),var(--hot));color:#fff;border-bottom-right-radius:5px;white-space:pre-wrap}
+  .msg.bot{align-self:flex-start;background:#f4f1fa;color:var(--ink);border-bottom-left-radius:5px}
+  .msg.bot strong{color:#5b3aa6}
+  .msg.bot ul{margin:6px 0;padding-left:20px}
+  .msg.bot li{margin:3px 0}
+  .msg.bot code{background:#e9e3f5;padding:1px 5px;border-radius:5px;font-size:13px}
+  .typing{align-self:flex-start;background:#f4f1fa;border-radius:16px;border-bottom-left-radius:5px;padding:13px 16px;display:flex;gap:5px}
+  .typing i{width:8px;height:8px;border-radius:50%;background:#c4b6e0;animation:bounce 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+  .composer{border-top:1.5px solid var(--line);padding:11px 12px;display:flex;gap:9px;align-items:flex-end;background:#fff}
+  .composer textarea{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14.5px;font-weight:600;resize:none;max-height:120px;color:var(--ink);background:#faf9ff;line-height:1.4}
+  .composer textarea:focus{outline:none;border-color:var(--vio);background:#fff}
+  .send{flex:none;width:46px;height:46px;border-radius:13px;border:none;background:linear-gradient(120deg,var(--writing),var(--vio));color:#fff;font-size:20px;box-shadow:var(--shadow-sm)}
+  .send:disabled{opacity:.5}
+  .send:active{transform:scale(.95)}
+
+  .foot{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);font-weight:700;line-height:1.6}
+  .reset{margin-top:10px;background:none;border:1.5px solid var(--line);color:var(--ink-soft);font-weight:800;font-size:12px;padding:7px 14px;border-radius:10px}
+
+  /* ===== bottom nav ===== */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1.5px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  .tabbar button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-soft);font-weight:800;font-size:11px;padding:5px 16px;border-radius:12px}
+  .tabbar button .ic{font-size:21px;line-height:1;filter:grayscale(.4);opacity:.7;transition:.15s}
+  .tabbar button.on{color:var(--hot)}
+  .tabbar button.on .ic{filter:none;opacity:1;transform:translateY(-2px)}
+
+  .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;font-size:14px;padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);z-index:50;transition:transform .4s cubic-bezier(.2,.9,.2,1);max-width:90vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .conf{position:fixed;top:-10px;width:10px;height:14px;border-radius:3px;z-index:40;pointer-events:none}
+
+  @media (max-width:420px){ .grid{grid-template-columns:repeat(5,1fr)} .now-level{font-size:26px} .stats .stat{min-width:54px} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  :focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">🚀</div>
+    <div><h1>English Climb</h1><p id="brandSub">Plan · Words · Tutor — your path to fluent English</p></div>
+  </div>
+
+  <!-- ============ VIEW: PLAN ============ -->
+  <section id="view-plan">
+    <div class="meter">
+      <div class="meter-head">
+        <div class="now-level"><small>You're at</small><span id="levelNow">B1</span></div>
+        <div class="stats">
+          <div class="stat"><b id="stStreak">0</b><span>Streak</span></div>
+          <div class="stat"><b id="stDays">0</b><span>Days done</span></div>
+          <div class="stat"><b id="stPct">0%</b><span>Journey</span></div>
+        </div>
+      </div>
+      <div class="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="marker" id="marker" style="left:0%">🧗</div>
+        <div class="flag hit" style="left:0%"><i></i><span>B1</span></div>
+        <div class="flag" id="fB2" style="left:33.3%"><i></i><span>B2</span></div>
+        <div class="flag" id="fC1" style="left:66.6%"><i></i><span>C1</span></div>
+        <div class="flag" id="fC2" style="left:100%"><i></i><span>C2</span></div>
+      </div>
+      <div class="cheer"><span class="e" id="cheerE">🌱</span><span id="cheerT">Let's begin. Tick your first task today — small steps, every day.</span></div>
+    </div>
+
+    <div class="daybar">
+      <div><h2 id="dayTitle">Day 1</h2><div class="focus" id="dayFocus">Foundations</div></div>
+      <div class="nav">
+        <button id="prevBtn" aria-label="Previous day">‹</button>
+        <button id="todayBtn" style="font-size:13px;font-weight:800;padding:0 12px">Today</button>
+        <button id="nextBtn" aria-label="Next day">›</button>
+      </div>
+    </div>
+    <div class="day-card" id="dayCard"></div>
+
+    <div class="month">
+      <h2>Your month</h2>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="foot">4 rules: learn chunks not words · input above your level · output with feedback · revise, don't just produce.<br><button class="reset" id="resetPlan">Reset plan progress</button></div>
+  </section>
+
+  <!-- ============ VIEW: WORDS ============ -->
+  <section id="view-words" style="display:none">
+    <div class="stats-card">
+      <div class="ringbox">
+        <svg width="84" height="84" viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="36" fill="none" stroke="#eee6f4" stroke-width="9"/>
+          <circle id="ring" cx="42" cy="42" r="36" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf5c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+        </svg>
+        <div style="text-align:center"><b id="ringPct">0%</b><span style="display:block">mastered</span></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><b id="sLearn">0</b><span>Learning</span></div>
+        <div class="stat"><b id="sMaster">0</b><span>Mastered</span></div>
+        <div class="stat"><b id="sDue">0</b><span>Due now</span></div>
+      </div>
+    </div>
+
+    <div class="section-label">🎯 Practice spelling</div>
+    <div id="practiceWrap"></div>
+
+    <div class="section-label">➕ Add a word</div>
+    <div class="add">
+      <div class="field"><label>Word <span class="opt">(in English)</span></label><input id="inWord" type="text" placeholder="e.g. accomplish" autocomplete="off" dir="ltr"></div>
+      <div class="field"><label>Meaning or translation <span class="opt">(your hint)</span></label><input id="inMean" type="text" placeholder="to finish successfully / أن تُنجز" autocomplete="off" dir="auto"></div>
+      <div class="field"><label>Example sentence <span class="opt">(optional)</span></label><input id="inEx" type="text" placeholder="She accomplished her goal." autocomplete="off" dir="ltr"></div>
+      <button class="addbtn" id="addBtn">Add to my vault</button>
+    </div>
+
+    <div class="section-label">📚 My words <span id="countLbl" style="font-family:var(--body);font-size:13px;font-weight:800;color:var(--ink-soft)"></span></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="due">Due now</button>
+      <button data-f="learning">Learning</button>
+      <button data-f="mastered">Mastered ⭐</button>
+    </div>
+    <input class="search" id="search" type="text" placeholder="Search your words…" autocomplete="off">
+    <div class="words" id="wordsList"></div>
+    <div class="foot">Get a word right <b>3 times</b> and it's mastered ⭐. Use mastered words in the Tutor to keep them yours.<br><button class="reset" id="resetVault">Clear my vault</button></div>
+  </section>
+
+  <!-- ============ VIEW: TUTOR ============ -->
+  <section id="view-tutor" style="display:none">
+    <div class="tutor-card">
+      <div class="tutor-head">
+        <div class="av">✍️</div>
+        <div><h3>Quill · your writing coach</h3><p>Paste your writing — I'll give honest, friendly feedback</p></div>
+      </div>
+      <div class="chips" id="chips">
+        <button class="qchip" data-q="prompt">✨ Give me a prompt</button>
+        <button class="qchip" data-q="today">📝 Today's task prompt</button>
+        <button class="qchip" data-q="level">📊 Score my level</button>
+        <button class="qchip" data-q="advance">🚀 Make my last text advanced</button>
+      </div>
+      <div class="chat" id="chat"></div>
+      <div class="composer">
+        <textarea id="composer" rows="1" placeholder="Write or paste here…"></textarea>
+        <button class="send" id="sendBtn" aria-label="Send">➤</button>
+      </div>
+    </div>
+    <div class="foot">Quill is powered by Claude, right inside this page. It knows the words you're learning and will nudge you to use them.<br><button class="reset" id="resetChat">Clear conversation</button></div>
+  </section>
+
+</div>
+
+<!-- bottom nav -->
+<nav class="tabbar">
+  <button id="nav-plan" class="on" onclick="showView('plan')"><span class="ic">🚀</span>Plan</button>
+  <button id="nav-words" onclick="showView('words')"><span class="ic">🗝️</span>Words</button>
+  <button id="nav-tutor" onclick="showView('tutor')"><span class="ic">✍️</span>Tutor</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= shared storage + utils ================= */
+const mem={};
+async function loadKey(k){ try{ if(window.storage){const r=await window.storage.get(k); return r&&r.value?JSON.parse(r.value):null;} }catch(e){} return (k in mem)?mem[k]:null; }
+async function saveKey(k,v){ try{ if(window.storage){await window.storage.set(k,JSON.stringify(v));} }catch(e){} mem[k]=v; }
+const $=id=>document.getElementById(id);
+const DAY=86400000;
+function todayStart(){ const d=new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+const norm=s=>(s||'').toLowerCase().trim().replace(/\s+/g,' ');
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function speak(t){ try{ if('speechSynthesis'in window){ const u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u);} }catch(e){} }
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2500); }
+function celebrate(msg){ if(msg)toast(msg); if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols=['#ff5d73','#ffb703','#13b6a4','#7a6cff','#ff85b3','#23c28a'];
+  for(let k=0;k<16;k++){ const c=document.createElement('div'); c.className='conf'; c.style.left=Math.random()*100+'vw'; c.style.background=cols[k%cols.length]; document.body.appendChild(c);
+    const dur=1100+Math.random()*800, dx=(Math.random()*120-60);
+    c.animate([{top:'-10px',opacity:1},{top:'100vh',opacity:.9,transform:`translateX(${dx}px) rotate(540deg)`}],{duration:dur,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>c.remove(); }
+}
+
+function showView(v){
+  ['plan','words','tutor'].forEach(x=>{ $('view-'+x).style.display = x===v?'block':'none'; $('nav-'+x).classList.toggle('on',x===v); });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='tutor'){ refreshTutorWords(); scrollChat(); $('composer').focus(); }
+}
+
+/* ================= PLAN module ================= */
+const SK={listening:{n:'Listening',c:'var(--listening)',i:'🎧'},reading:{n:'Reading',c:'var(--reading)',i:'📖'},vocab:{n:'Vocabulary',c:'var(--vocab)',i:'🧠'},writing:{n:'Writing',c:'var(--writing)',i:'✍️'},speaking:{n:'Speaking',c:'var(--speaking)',i:'🗣️'},review:{n:'Review',c:'var(--review)',i:'📊'}};
+const RES={
+  listening:[{l:'BBC · 6 Minute English',u:'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english'},{l:'TED Talks',u:'https://www.ted.com/talks'},{l:'VOA Learning English',u:'https://learningenglish.voanews.com'},{l:'BBC Learning English (YouTube)',u:'https://www.youtube.com/@bbclearningenglish'},{l:'Language Reactor',u:'https://www.languagereactor.com'},{l:"Luke's English Podcast",u:'https://teacherluke.co.uk'}],
+  reading:[{l:'News in Levels (graded)',u:'https://www.newsinlevels.com'},{l:'Breaking News English',u:'https://breakingnewsenglish.com'},{l:'BBC News',u:'https://www.bbc.com/news'},{l:'The Guardian',u:'https://www.theguardian.com/international'},{l:'Aeon essays',u:'https://aeon.co/essays'}],
+  vocab:[{l:'engVid lessons',u:'https://www.engvid.com'},{l:'Cambridge Dictionary',u:'https://dictionary.cambridge.org'},{l:'Academic Word List',u:'https://www.wgtn.ac.nz/lals/resources/academicwordlist'},{l:'Anki',u:'https://apps.ankiweb.net'},{l:'English with Lucy (YouTube)',u:'https://www.youtube.com/@EnglishwithLucy'}],
+  speaking:[{l:"Rachel's English (shadowing)",u:'https://rachelsenglish.com'},{l:'italki (book a tutor)',u:'https://www.italki.com'},{l:'Tandem',u:'https://www.tandem.net'},{l:'HelloTalk',u:'https://www.hellotalk.com'},{l:'BBC Pronunciation',u:'https://www.bbc.co.uk/learningenglish/english/features/pronunciation'}],
+  review:[{l:'Write & Improve (CEFR check)',u:'https://writeandimprove.com'},{l:'EF SET free level test',u:'https://www.efset.org/free-english-test/'},{l:'Anki (review)',u:'https://apps.ankiweb.net'}],
+  writing:[{l:'Write & Improve',u:'https://writeandimprove.com'}]
+};
+const TOPICS=['daily life','travel','technology','health','the environment','work & careers','culture & the arts','education','science','money','friendship','food','the media','city life','sport','climate','the future','social media','history','habits','happiness','language','nature','music','family','the internet','space','psychology','justice','dreams'];
+const PROMPTS=["Describe your morning routine in ~120 words. Use 5 time connectors (first, then, after that, finally).","Write about a place you love so the reader can see, hear and smell it. ~130 words.","Describe a person who influenced you and explain why, in one tight paragraph.","Tell the story of the best day of your last year. Watch your past tenses.","Describe your hometown to someone who has never visited. ~150 words.","Explain a dish from your culture and how it's made, step by step.","Summarise an article you read this week fully in your own words — no copying.","Do you prefer working alone or in a team? Give two reasons with examples.","\"Money can't buy happiness.\" Do you agree? ~150 words with a clear position.","Describe one problem in your city and propose a single realistic solution.","Should children learn a second language from age six? Argue your view.","Compare living in a big city vs a small town. End with your own preference.","Write a short formal email asking a professor for a deadline extension.","What one habit improved your life? Persuade the reader to try it.","\"Social media does more harm than good.\" Discuss both sides, then your view. ~200 words.","Some say university should be free. Examine the costs and the benefits.","Write an introduction + a clear thesis for: \"Is remote work the future?\"","Argue for or against banning cars in city centres. Use however, moreover, consequently.","Describe a trend in formal language: imagine sales rose sharply, then fell gradually.","Write a paragraph using 4 Academic Word List words you learned this week.","\"Technology makes us less social.\" To what extent do you agree? ~220 words.","IELTS-style (40 min, 250 words): Are exams the best way to assess students? Discuss both views + your opinion.","Rewrite your Day 9 piece at a higher level: precise words, varied sentence length.","Balanced essay: the advantages and disadvantages of working from home.","Cambridge-style proposal: how could your town attract more tourists?","Summarise a 10-minute TED talk in 100 words, keeping its main argument.","Argue a position you personally disagree with — practise objectivity. ~250 words.","Write a formal complaint about a faulty product, in the right register.","Edit yesterday's writing: cut 15% of the words without losing the meaning.","Final challenge: a 300-word essay on \"What does it mean to be fluent?\" Then score it with Quill."];
+const ROTA=[['reading','vocab','listening'],['listening','vocab','speaking'],['speaking','listening','reading'],['reading','vocab','listening'],['listening','vocab','speaking'],['reading','listening','vocab'],['review','listening','vocab']];
+const WEEK_FOCUS=['Foundations & habit','Expanding your range','Academic gear','Polish & exam-ready'];
+function taskText(s,t){switch(s){case'listening':return["Active listening",`One episode/talk on “${t}”. Replay hard parts, then note 5 new chunks.`];case'reading':return["Read & mine",`Read one article about “${t}”. Underline 6 collocations and add them to Anki.`];case'vocab':return["Build & activate",`Add 8 “${t}” chunks to Anki as sentence cards — then USE 5 of them out loud today.`];case'speaking':return["Shadow & speak",`Shadow 3 minutes of today's audio, then record a 2-minute monologue on “${t}”.`];case'review':return["Review & track",`Review your Anki deck, re-read your error log, note your top 3 repeated mistakes.`];}}
+const cnt={listening:0,reading:0,vocab:0,speaking:0,review:0};
+function pickRes(s){const p=RES[s];const r=p[cnt[s]%p.length];cnt[s]++;return r;}
+const DAYS=[];
+for(let d=1;d<=30;d++){const wd=(d-1)%7,week=Math.min(3,Math.floor((d-1)/7)),topic=TOPICS[(d-1)%TOPICS.length];const tasks=[{skill:'writing',title:'Daily writing',desc:"Write it, leave it, then revise before you submit. First drafts don't make you better — rewriting does.",prompt:PROMPTS[d-1],res:RES.writing[0]}];ROTA[wd].forEach(s=>{const[ti,de]=taskText(s,topic);tasks.push({skill:s,title:ti,desc:de,res:pickRes(s)});});DAYS.push({d,focus:WEEK_FOCUS[week],topic,tasks});}
+const TOTAL=DAYS.reduce((a,x)=>a+x.tasks.length,0);
+
+let plan={checks:{},streak:0,lastActive:null}, active=1;
+function todayStr(){const t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();}
+function yestStr(){const t=new Date(Date.now()-DAY);return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();}
+const isDone=(d,i)=>!!plan.checks[d+':'+i];
+const dayDoneCount=d=>DAYS[d-1].tasks.reduce((a,_,i)=>a+(isDone(d,i)?1:0),0);
+const dayFull=d=>dayDoneCount(d)===DAYS[d-1].tasks.length;
+const totalDone=()=>{let n=0;DAYS.forEach(day=>day.tasks.forEach((_,i)=>{if(isDone(day.d,i))n++;}));return n;};
+const daysFull=()=>DAYS.filter(day=>dayFull(day.d)).length;
+const firstIncomplete=()=>{const f=DAYS.find(day=>!dayFull(day.d));return f?f.d:30;};
+function bumpStreak(){const t=todayStr();if(plan.lastActive===t)return;plan.streak=(plan.lastActive===yestStr())?plan.streak+1:1;plan.lastActive=t;}
+function levelInfo(p){if(p>=1)return{now:'C2',e:'🏆',t:"Summit reached. Keep C2 alive by using English daily."};if(p>=.66)return{now:'C1',e:'🔥',t:"C1 territory. Precision and register now — top league."};if(p>=.33)return{now:'B2',e:'💪',t:"Solid B2. Push into harder material and longer writing. C1 is in sight."};if(p>0)return{now:'B1+',e:'🌿',t:"You're moving. The plateau feeling is normal — keep stacking small daily wins."};return{now:'B1',e:'🌱',t:"Let's begin. Tick your first task today — small steps, every single day."};}
+function renderMeter(){const done=totalDone(),p=done/TOTAL,li=levelInfo(p);$('levelNow').textContent=li.now;$('cheerE').textContent=li.e;$('cheerT').textContent=li.t;$('stStreak').textContent=plan.streak;$('stDays').textContent=daysFull();$('stPct').textContent=Math.round(p*100)+'%';$('trackFill').style.width=(p*100)+'%';$('marker').style.left=(p*100)+'%';$('fB2').classList.toggle('hit',p>=.33);$('fC1').classList.toggle('hit',p>=.66);$('fC2').classList.toggle('hit',p>=1);}
+function renderDay(){const day=DAYS[active-1];$('dayTitle').textContent='Day '+day.d;$('dayFocus').textContent=day.focus;$('prevBtn').disabled=active<=1;$('nextBtn').disabled=active>=30;const dc=dayDoneCount(day.d),tot=day.tasks.length;let html=`<div class="day-card-head"><div class="daynum">${day.d}</div><div><div class="t">${day.focus}</div><div class="s">Today's topic: ${day.topic}</div></div><div class="ring2">${dc}/${tot} done</div></div>`;
+  day.tasks.forEach((tk,i)=>{const sk=SK[tk.skill],on=isDone(day.d,i);html+=`<div class="task ${on?'done':''}"><button class="check ${on?'on':''}" data-d="${day.d}" data-i="${i}" aria-label="Mark done">${on?'✓':''}</button><div class="task-body"><span class="chip" style="background:${sk.c}">${sk.i} ${sk.n}</span><h3>${tk.title}</h3><p>${tk.desc}</p>${tk.prompt?`<div class="prompt">✍️ ${tk.prompt}</div>`:''}<a class="res" href="${tk.res.u}" target="_blank" rel="noopener">${tk.res.l} <span class="lk">↗</span></a>${tk.skill==='writing'?`<a class="practice-link" href="#" data-prompt="${encodeURIComponent(tk.prompt)}">✍️ Practice with Quill</a>`:''}</div></div>`;});
+  $('dayCard').innerHTML=html;
+  $('dayCard').querySelectorAll('.check').forEach(b=>b.addEventListener('click',onToggle));
+  const pl=$('dayCard').querySelector('.practice-link'); if(pl) pl.addEventListener('click',e=>{e.preventDefault();openTutorWithPrompt(decodeURIComponent(pl.dataset.prompt));});
+}
+function renderGrid(){let html='';DAYS.forEach(day=>{const dc=dayDoneCount(day.d),tot=day.tasks.length,cls=dayFull(day.d)?'full':(dc>0?'part':''),act=day.d===active?'active':'',pct=dc===0?'':(dayFull(day.d)?'✓':dc+'/'+tot);html+=`<button class="cell ${cls} ${act}" data-day="${day.d}">${day.d}<span class="pct">${pct}</span></button>`;});$('grid').innerHTML=html;$('grid').querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{active=+c.dataset.day;renderPlan();window.scrollTo({top:0,behavior:'smooth'});}));}
+function renderPlan(){renderMeter();renderDay();renderGrid();}
+async function onToggle(e){const b=e.currentTarget,d=+b.dataset.d,i=+b.dataset.i,key=d+':'+i,nv=!plan.checks[key];plan.checks[key]=nv;if(nv){bumpStreak();b.classList.add('pop');}await saveKey('climb_v2',plan);renderPlan();if(nv&&dayFull(d))celebrate(`Day ${d} complete! 🎉 ${daysFull()} of 30 done.`);}
+$('prevBtn').onclick=()=>{if(active>1){active--;renderPlan();}};
+$('nextBtn').onclick=()=>{if(active<30){active++;renderPlan();}};
+$('todayBtn').onclick=()=>{active=firstIncomplete();renderPlan();window.scrollTo({top:0,behavior:'smooth'});};
+$('resetPlan').onclick=async()=>{if(confirm('Reset all plan progress?')){plan={checks:{},streak:0,lastActive:null};active=1;await saveKey('climb_v2',plan);renderPlan();}};
+
+/* ================= VAULT module ================= */
+let vault={words:[]};
+function lev(a,b){a=norm(a);b=norm(b);const m=a.length,n=b.length;const dp=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)dp[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return dp[m][n];}
+function blankOut(ex,word){if(!ex)return'';try{const re=new RegExp('\\b'+word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','ig');return ex.replace(re,'_____');}catch(e){return ex;}}
+const NEXT=[1,3];
+const vDue=()=>{const t=todayStart();return vault.words.filter(w=>!w.mastered&&w.due<=t);};
+const vLearn=()=>vault.words.filter(w=>!w.mastered);
+const vMaster=()=>vault.words.filter(w=>w.mastered);
+let session=null;
+function startSession(ws){session={queue:ws.map(w=>w.id),idx:0};renderPractice();}
+function curWord(){if(!session)return null;return vault.words.find(w=>w.id===session.queue[session.idx]);}
+function renderPractice(){const wrap=$('practiceWrap');
+  if(vault.words.length===0){wrap.innerHTML=`<div class="practice"><div class="empty"><div class="big">📥</div><h3>Your vault is empty</h3><p>Add your first word below. Put the English word and its meaning, and I'll test your spelling right away or tomorrow.</p></div></div>`;return;}
+  if(!session){const due=vDue();if(due.length){startSession(due);return;}const learn=vLearn();wrap.innerHTML=`<div class="practice"><div class="allclear"><div class="big">✅</div><h3>All caught up!</h3><p>${vMaster().length} mastered. Due reviews unlock as days pass.</p>${learn.length?`<button class="btn" id="early">Practice ${learn.length} early</button>`:''}</div></div>`;if(learn.length)$('early').onclick=()=>startSession(learn);return;}
+  if(session.idx>=session.queue.length){wrap.innerHTML=`<div class="practice"><div class="allclear"><div class="big">🎉</div><h3>Session done!</h3><p>Repetition is what makes a word truly yours. Come back tomorrow.</p><button class="btn" id="again">Back to practice</button></div></div>`;$('again').onclick=()=>{session=null;renderPractice();};return;}
+  const w=curWord(),total=session.queue.length,pos=session.idx+1,hint=w.meaning?w.meaning:(w.example?'Listen, then spell the word':'Spell your word'),ex=blankOut(w.example,w.word);
+  wrap.innerHTML=`<div class="practice"><div class="practice-head"><span class="q">Word ${pos} of ${total}</span><span class="dots">${[0,1,2].map(i=>`<i class="${i<w.correct?'on':''}"></i>`).join('')}</span></div><div class="practice-body"><div class="hint-label">What word means…</div><div class="meaning" dir="auto">${esc(hint)}</div>${ex?`<div class="example">${esc(ex)}</div>`:''}<button class="hear" id="hearBtn">🔊 Hear the word</button><input class="spell" id="spell" type="text" placeholder="type the spelling" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"><div class="feed" id="feed"></div><div id="answerSlot"></div><div class="actions" id="pactions"><button class="btn" id="check">Check</button><button class="btn ghost" id="reveal">Show</button><button class="btn ghost" id="skip">Skip</button></div></div></div>`;
+  const inp=$('spell');inp.focus();$('hearBtn').onclick=()=>speak(w.word);inp.addEventListener('keydown',e=>{if(e.key==='Enter')doCheck();});$('check').onclick=doCheck;$('skip').onclick=()=>vNext();$('reveal').onclick=doReveal;}
+function lockWrong(w){w.correct=0;w.due=todayStart()+DAY;}
+function scheduleRight(w){if(w.correct>=3)w.mastered=true;else w.due=todayStart()+NEXT[Math.min(w.correct-1,NEXT.length-1)]*DAY;}
+async function doCheck(){const w=curWord(),inp=$('spell'),val=inp.value;if(!val.trim())return;const feed=$('feed');
+  if(norm(val)===norm(w.word)){inp.classList.add('good');inp.disabled=true;w.correct=Math.min(3,(w.correct||0)+1);scheduleRight(w);feed.className='feed ok';feed.textContent=w.mastered?`⭐ Mastered! "${w.word}" is locked in.`:`✓ Correct! ${w.correct}/3 — keep it up.`;speak(w.word);await saveKey('vault_v2',vault);renderVaultStats();renderWords();if(w.mastered)celebrate('⭐ Word mastered!');$('pactions').innerHTML=`<button class="btn" id="cont">Next word →</button>`;$('cont').onclick=()=>vNext();$('cont').focus();}
+  else{inp.classList.add('bad');const d=lev(val,w.word);feed.className='feed '+(d<=2?'almost':'no');feed.textContent=d<=2?'So close! Look carefully and try again.':'Not quite — try once more.';setTimeout(()=>inp.classList.remove('bad'),360);inp.select();}}
+async function doReveal(){const w=curWord(),inp=$('spell');inp.classList.add('bad');inp.disabled=true;lockWrong(w);await saveKey('vault_v2',vault);$('feed').className='feed no';$('feed').textContent='No problem — learn it now:';$('answerSlot').innerHTML=`<div class="answer"><div class="correct" dir="ltr">${esc(w.word)}</div><div style="font-size:13px;color:var(--ink-soft);font-weight:700;margin-top:4px">Type it once to lock it in</div><input class="spell" id="retype" style="margin-top:10px" type="text" placeholder="retype it" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"></div>`;speak(w.word);const rt=$('retype');rt.focus();rt.addEventListener('input',()=>{if(norm(rt.value)===norm(w.word)){rt.classList.add('good');rt.disabled=true;setTimeout(vNext,500);}});$('pactions').innerHTML=`<button class="btn" id="cont">Next word →</button>`;$('cont').onclick=()=>vNext();}
+function vNext(){session.idx++;renderPractice();renderVaultStats();renderWords();}
+$('addBtn').onclick=async()=>{const word=$('inWord').value.trim();if(!word){$('inWord').focus();return;}if(vault.words.some(w=>norm(w.word)===norm(word))){toast('You already have that word.');return;}vault.words.push({id:uid(),word,meaning:$('inMean').value.trim(),example:$('inEx').value.trim(),correct:0,mastered:false,due:todayStart(),created:Date.now()});$('inWord').value='';$('inMean').value='';$('inEx').value='';$('inWord').focus();await saveKey('vault_v2',vault);toast(`"${word}" added.`);renderVaultStats();renderWords();if(!session)renderPractice();};
+let vfilter='all',vq='';
+$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{vfilter=b.dataset.f;$('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderWords();});
+$('search').addEventListener('input',e=>{vq=norm(e.target.value);renderWords();});
+function renderWords(){const t=todayStart();let arr=vault.words.slice();if(vfilter==='mastered')arr=arr.filter(w=>w.mastered);else if(vfilter==='learning')arr=arr.filter(w=>!w.mastered);else if(vfilter==='due')arr=arr.filter(w=>!w.mastered&&w.due<=t);if(vq)arr=arr.filter(w=>norm(w.word).includes(vq)||norm(w.meaning).includes(vq));arr.sort((a,b)=>(a.mastered-b.mastered)||(a.due-b.due)||(b.created-a.created));$('countLbl').textContent=vault.words.length?`(${vault.words.length})`:'';
+  if(!arr.length){$('wordsList').innerHTML=`<div class="listempty">No words here yet.</div>`;return;}
+  $('wordsList').innerHTML=arr.map(w=>{const due=!w.mastered&&w.due<=t;return `<div class="wrow ${w.mastered?'master':''}"><div style="min-width:0"><div class="wword" dir="ltr">${esc(w.word)}</div>${w.meaning?`<div class="wmean" dir="auto">${esc(w.meaning)}</div>`:''}</div><div class="right">${due?'<span class="due-pill">due</span>':''}${w.mastered?'<span class="trophy">⭐</span>':`<span class="mdots">${[0,1,2].map(i=>`<i class="${i<w.correct?'on':''}"></i>`).join('')}</span>`}<button class="del" data-id="${w.id}" aria-label="Delete">✕</button></div></div>`;}).join('');
+  $('wordsList').querySelectorAll('.del').forEach(b=>b.onclick=async()=>{vault.words=vault.words.filter(w=>w.id!==b.dataset.id);if(session)session.queue=session.queue.filter(id=>id!==b.dataset.id);await saveKey('vault_v2',vault);renderVaultStats();renderWords();renderPractice();});}
+function renderVaultStats(){const tot=vault.words.length,m=vMaster().length;$('sLearn').textContent=vLearn().length;$('sMaster').textContent=m;$('sDue').textContent=vDue().length;const p=tot?m/tot:0;$('ringPct').textContent=Math.round(p*100)+'%';$('ring').style.strokeDashoffset=226*(1-p);}
+$('resetVault').onclick=async()=>{if(confirm('Clear all your words?')){vault={words:[]};session=null;await saveKey('vault_v2',vault);renderVaultStats();renderWords();renderPractice();}};
+
+/* ================= TUTOR module (Claude-powered) ================= */
+const SYS_BASE=`You are Quill, a warm, encouraging and sharp English WRITING tutor inside a language-learning app. The student's first language is Arabic; they are around B1–B2 and aiming for C1–C2.
+Your job is to improve their WRITING. Keep replies focused and not overwhelming — they are on a phone. Use clear, simple English. Be motivating and a little fun, but always honest.
+When the student sends a piece of writing, structure your reply:
+1) One genuine, specific bit of praise.
+2) The most important corrections only (not every tiny thing) — show the fix and briefly explain the rule in plain English so it transfers.
+3) ONE upgraded, more advanced way to express a key idea, to push toward C1/C2.
+4) A short next step, or a rough CEFR estimate if they ask.
+If they ask for a prompt, give one clear task suited to their level. If they only chat, gently steer back to writing practice. Never write a whole essay for them — coach, don't replace.
+Use light markdown (**bold**, simple bullet lines) but keep it short.`;
+function tutorWordsLine(){const ws=vLearn().slice(0,10).map(w=>w.word);return ws.length?`The student is currently learning these words — when natural, encourage them to use some: ${ws.join(', ')}.`:`The student hasn't added words to their vault yet — you can suggest they add useful words they meet in the Words tab.`;}
+let chat={history:[]};
+function refreshTutorWords(){/* words injected at send time */}
+function mdLite(t){let s=esc(t);s=s.replace(/`([^`]+)`/g,'<code>$1</code>');s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');s=s.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');const lines=s.split('\n');let out=[],inList=false;for(let line of lines){if(/^\s*[-*]\s+/.test(line)||/^\s*\d+[.)]\s+/.test(line)){if(!inList){out.push('<ul>');inList=true;}out.push('<li>'+line.replace(/^\s*([-*]|\d+[.)])\s+/,'')+'</li>');}else{if(inList){out.push('</ul>');inList=false;}out.push(line);}}if(inList)out.push('</ul>');let html=out.join('\n');html=html.replace(/\n(?=<ul>|<\/ul>|<li>)/g,'').replace(/(<\/ul>)\n/g,'$1').replace(/\n/g,'<br>');return html;}
+function renderChat(){const c=$('chat');c.innerHTML=chat.history.map(m=>m.role==='user'?`<div class="msg user">${esc(m.content)}</div>`:`<div class="msg bot">${mdLite(m.content)}</div>`).join('');scrollChat();}
+function scrollChat(){const c=$('chat');if(c)c.scrollTop=c.scrollHeight;}
+function showTyping(){const c=$('chat');const d=document.createElement('div');d.className='typing';d.id='typing';d.innerHTML='<i></i><i></i><i></i>';c.appendChild(d);scrollChat();}
+function hideTyping(){const t=$('typing');if(t)t.remove();}
+let busy=false;
+async function callQuill(){
+  const system=SYS_BASE+'\n'+tutorWordsLine();
+  const msgs=chat.history.slice(-16).map(m=>({role:m.role,content:m.content}));
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,system,messages:msgs})});
+  if(!res.ok) throw new Error('http '+res.status);
+  const data=await res.json();
+  if(data&&data.type==='error') throw new Error(data.error&&data.error.message||'api error');
+  return (data.content||[]).map(b=>b.type==='text'?b.text:'').join('\n').trim()||"(no reply)";
+}
+async function sendMessage(text){
+  if(busy||!text.trim())return;
+  chat.history.push({role:'user',content:text.trim()});
+  renderChat();busy=true;$('sendBtn').disabled=true;showTyping();
+  try{const reply=await callQuill();hideTyping();chat.history.push({role:'assistant',content:reply});}
+  catch(e){hideTyping();chat.history.push({role:'assistant',content:"I couldn't reach the tutor just now. Please check your connection and try again — your message is still in the box if you copy it."});}
+  renderChat();await saveKey('tutor_v2',{history:chat.history.slice(-40)});busy=false;$('sendBtn').disabled=false;$('composer').focus();
+}
+const composer=$('composer');
+function autoGrow(){composer.style.height='auto';composer.style.height=Math.min(120,composer.scrollHeight)+'px';}
+composer.addEventListener('input',autoGrow);
+composer.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const v=composer.value;composer.value='';autoGrow();sendMessage(v);}});
+$('sendBtn').onclick=()=>{const v=composer.value;composer.value='';autoGrow();sendMessage(v);};
+$('chips').querySelectorAll('.qchip').forEach(b=>b.onclick=()=>{
+  const q=b.dataset.q;
+  if(q==='prompt')sendMessage("Give me one short writing prompt suitable for my level (around B2), with a clear task and word count.");
+  else if(q==='level')sendMessage("Based on what I've written so far, estimate my writing level (CEFR) and tell me the top 2 things to improve. If I haven't written enough, ask me to write a short paragraph first.");
+  else if(q==='advance')sendMessage("Take my last piece of writing and rewrite one part in a more advanced, C1-level way. Explain what you changed and why.");
+  else if(q==='today'){const p=DAYS[firstIncomplete()-1].tasks[0].prompt;openTutorWithPrompt(p);}
+});
+function openTutorWithPrompt(p){showView('tutor');composer.value=`Today's prompt: "${p}"\n\nMy writing:\n`;autoGrow();composer.focus();composer.setSelectionRange(composer.value.length,composer.value.length);toast('Write your answer, then send it to Quill ✍️');}
+$('resetChat').onclick=async()=>{if(confirm('Clear the conversation with Quill?')){chat.history=[];seedChat();await saveKey('tutor_v2',{history:chat.history});renderChat();}};
+function seedChat(){chat.history=[{role:'assistant',content:"Hi! I'm **Quill**, your writing coach. ✍️\n\nPaste anything you've written — a sentence, a paragraph, or today's task — and I'll give you friendly, honest feedback and show you how to level it up.\n\nOr tap **✨ Give me a prompt** to start. What shall we work on?"}];}
+
+/* ================= boot ================= */
+(async function(){
+  const [pl,vl,ch]=await Promise.all([loadKey('climb_v2'),loadKey('vault_v2'),loadKey('tutor_v2')]);
+  if(pl)plan=Object.assign({checks:{},streak:0,lastActive:null},pl);
+  if(vl&&vl.words)vault=vl;
+  if(ch&&ch.history&&ch.history.length)chat.history=ch.history;else seedChat();
+  active=firstIncomplete();
+  renderPlan();renderVaultStats();renderWords();renderPractice();renderChat();
+})();
+</script>
+</body>
+</html>
